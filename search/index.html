@@ -32,8 +32,8 @@
       // 等级判定：危险=安全情报标记 Tor/威胁；可疑=机房/代理/VPN 出口或 IP 时区与设备时区不一致；其余正常。
       // 仅在访客浏览器内显示，不存储、不回传本站（IP 查询走 ipwho.is / ipify 公共接口）。
       (function () {
-        try { if (sessionStorage.getItem('visit-toast')) return; } catch (e) {}
-        var box = document.getElementById('visit-toast');
+        try { if (sessionStorage.getItem('visit-toast-v2')) return; } catch (e) {}
+        var box = document.getElementById('visit-toast-v2');
         if (!box) return;
         var entered = new Date();
         var pad = function (n) { return String(n).padStart(2, '0'); };
@@ -74,7 +74,7 @@
             '<span class="vt-level ' + cls + '">● ' + level + '</span> 欢迎访问 · ' + place + '（IP 定位约至区县）<br>' +
             '<span class="vt-sub">IPv4 ' + v4 + ' · IPv6 ' + v6 + '<br>' +
             device + ' · ' + browser + ' · 延时约 ' + latency + 'ms · 进入时间 ' + timeStr + '</span>';
-          try { sessionStorage.setItem('visit-toast', '1'); } catch (e) {}
+          try { sessionStorage.setItem('visit-toast-v2', '1'); } catch (e) {}
           requestAnimationFrame(function () { box.classList.add('show'); });
           setTimeout(function () { box.classList.remove('show'); }, 3000);
           setTimeout(function () { box.remove(); }, 3800);
