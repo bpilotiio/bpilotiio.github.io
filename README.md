@@ -34,15 +34,16 @@ frontmatter 字段说明：
 | `description` | 是 | 一句话摘要 |
 | `pubDate` | 是 | 发布日期，格式 `YYYY-MM-DD` |
 | `updatedDate` | 否 | 更新日期，填了会在文章页显示 |
-| `tags` | 否 | 标签数组，如 `[VibeCoding, 项目]`，默认空 |
+| `tags` | 否 | 主题数组，如 `[VibeCoding, 项目]`，默认空；分类与标签已合并为「主题」一个概念 |
 | `draft` | 否 | `true` 为草稿，不出现在列表、RSS、站点地图和搜索中；默认 `false` |
 
 ## 站点说明
 
-- 纯静态：首页 / 文章 / 标签 / 关于 / 搜索 / RSS，无后端与数据库。
+- 纯静态：首页 / 文章 / 主题 / 关于 / 搜索 / RSS，无后端与数据库。
 - 全局字体为霞鹜文楷屏幕版（LXGW WenKai Screen）+ 霞鹜文楷 Medium 粗体（SIL OFL 1.1 开源许可，见 `fonts/OFL.txt`），常用字集子集分片自托管、按需加载；不加载外部 CDN 资源。
 - 站内搜索在构建时生成索引（`/search-index.json`），浏览器端过滤。
-- 代码高亮使用 Shiki 双主题（浅色 github-light / 暗色 github-dark），跟随站点明暗切换。
+- 代码高亮使用 Shiki 双主题（浅色 Catppuccin Latte / 暗色 Catppuccin Mocha），跟随站点明暗切换。
+- 自定义鼠标指针形状取自开源 [Lucide](https://github.com/lucide-icons/lucide) 的 mouse-pointer-2 图标（ISC 许可，见 `cursors/LICENSE-lucide.txt`），按站点配色重新上色。
 <!-- style:start -->
 - 视觉为浅色博客（背景 `#eef6f5`、卡片 `rgba(255, 255, 255, 0.58)`、主题色 `#2a9d8f`、圆角 `20px`、三栏布局、花瓣飘落、全屏 Hero），支持明暗切换。
 <!-- style:end -->
