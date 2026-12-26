@@ -40,10 +40,10 @@ frontmatter 字段说明：
 ## 站点说明
 
 - 纯静态：首页 / 文章 / 主题 / 关于 / 搜索 / RSS，无后端与数据库。
-- 全局字体为霞鹜文楷屏幕版（LXGW WenKai Screen）+ 霞鹜文楷 Medium 粗体（SIL OFL 1.1 开源许可，见 `fonts/OFL.txt`），常用字集子集分片自托管、按需加载；不加载外部 CDN 资源。
+- 全局字体为思源宋体（Noto Serif SC，SIL OFL 1.1 开源许可，见 `fonts/OFL.txt`），正文 500 / 粗体 800，常用字集子集自托管；不加载外部 CDN 资源。
 - 站内搜索在构建时生成索引（`/search-index.json`），浏览器端过滤。
 - 代码高亮使用 Shiki 双主题（浅色 Catppuccin Latte / 暗色 Catppuccin Mocha），跟随站点明暗切换。
-- 自定义鼠标指针形状取自开源 [Lucide](https://github.com/lucide-icons/lucide) 的 mouse-pointer-2 图标（ISC 许可，见 `cursors/LICENSE-lucide.txt`），按站点配色重新上色。
+- 自定义鼠标指针为开源 [Bibata Cursor](https://github.com/ful1e5/Bibata_Cursor) 的 Modern Ice（GPL-3.0 许可，见 `cursors/LICENSE-bibata.txt`）。
 <!-- style:start -->
 - 视觉为浅色博客（背景 `#eef6f5`、卡片 `rgba(255, 255, 255, 0.58)`、主题色 `#2a9d8f`、圆角 `20px`、三栏布局、花瓣飘落、全屏 Hero），支持明暗切换。
 <!-- style:end -->
