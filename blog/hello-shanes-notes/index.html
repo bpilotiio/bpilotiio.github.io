@@ -7,7 +7,7 @@
           document.documentElement.dataset.theme = saved;
         }
       } catch (e) {}
-    </script><link rel="stylesheet" href="/_astro/BaseLayout.PGrZHcog.css"></head><body><script>
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.ByS-rP9s.css"></head><body><script>
       // 单击进入新页（非后退/刷新、无锚点）强制瞬时回顶，
       // 防止短页面继承上一页滚动位置后停在上移一截处
       try {
@@ -35,7 +35,7 @@
       // 等级判定：危险=安全情报标记 Tor/威胁；可疑=机房/代理/VPN 出口或 IP 时区与设备时区不一致；其余正常。
       // 仅在访客浏览器内显示，不存储、不回传本站（IP 查询走 ipwho.is / ipify 公共接口）。
       (function () {
-        try { if (sessionStorage.getItem('visit-toast')) return; sessionStorage.setItem('visit-toast', '1'); } catch (e) {}
+        try { if (sessionStorage.getItem('visit-toast')) return; } catch (e) {}
         var box = document.getElementById('visit-toast');
         if (!box) return;
         var entered = new Date();
@@ -55,11 +55,12 @@
         var getJson = function (url) {
           return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
         };
-        Promise.all([
+        var timeout = new Promise(function (resolve) { setTimeout(function () { resolve([null, null, null]); }, 2500); });
+        Promise.race([Promise.all([
           getJson('https://api.ipify.org?format=json'),
           getJson('https://api6.ipify.org?format=json'),
           getJson('https://ipwho.is/'),
-        ]).then(function (res) {
+        ]), timeout]).then(function (res) {
           var latency = Math.round(performance.now() - t0);
           var v4 = res[0] && res[0].ip ? res[0].ip : '无';
           var v6 = res[1] && res[1].ip && res[1].ip.indexOf(':') > -1 ? res[1].ip : '无';
@@ -76,6 +77,7 @@
             '<span class="vt-level ' + cls + '">● ' + level + '</span> 欢迎访问 · ' + place + '（IP 定位约至区县）<br>' +
             '<span class="vt-sub">IPv4 ' + v4 + ' · IPv6 ' + v6 + '<br>' +
             device + ' · ' + browser + ' · 延时约 ' + latency + 'ms · 进入时间 ' + timeStr + '</span>';
+          try { sessionStorage.setItem('visit-toast', '1'); } catch (e) {}
           requestAnimationFrame(function () { box.classList.add('show'); });
           setTimeout(function () { box.classList.remove('show'); }, 3000);
           setTimeout(function () { box.remove(); }, 3800);
