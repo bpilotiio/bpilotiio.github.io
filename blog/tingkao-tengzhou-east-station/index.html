@@ -34,7 +34,7 @@
       // 仅在访客浏览器内显示，不存储、不回传本站（IP 查询走 ipwho.is / ipify 公共接口）。
       (function () {
         try { if (sessionStorage.getItem('visit-toast-v2')) return; } catch (e) {}
-        var box = document.getElementById('visit-toast-v2');
+        var box = document.getElementById('visit-toast');
         if (!box) return;
         var entered = new Date();
         var pad = function (n) { return String(n).padStart(2, '0'); };
