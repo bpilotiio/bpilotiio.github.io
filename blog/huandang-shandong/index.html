@@ -80,6 +80,27 @@
           var days = ['05-12', '09-18', '12-13'];
           if (QINGMING[now.getFullYear()]) days.push(QINGMING[now.getFullYear()]);
           var mourning = days.indexOf(md) > -1;
+          // 效果测试：2026-12-27 20:00（北京时间）前强制灰度，主页提示+可切换正常
+          var testEnd = new Date('2026-12-27T20:00:00+08:00').getTime();
+          var testing = Date.now() < testEnd;
+          if (testing && sessionStorage.getItem('mourning-test-off') !== '1') mourning = true;
+          if (testing && location.pathname === '/' && !document.getElementById('mourning-test-bar')) {
+            var bar = document.createElement('div');
+            bar.id = 'mourning-test-bar';
+            bar.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;display:flex;gap:12px;align-items:center;background:#222;color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:0 12px 32px rgba(0,0,0,.35);max-width:calc(100vw - 24px)';
+            var off = sessionStorage.getItem('mourning-test-off') === '1';
+            bar.innerHTML = '<span>公祭日黑白效果测试中，请勿当真（至今晚20:00）</span>';
+            var btn = document.createElement('button');
+            btn.textContent = off ? '恢复灰度测试' : '切换到正常模式';
+            btn.style.cssText = 'background:#fff;color:#222;border:0;border-radius:999px;padding:6px 14px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap';
+            btn.onclick = function () {
+              if (sessionStorage.getItem('mourning-test-off') === '1') sessionStorage.removeItem('mourning-test-off');
+              else sessionStorage.setItem('mourning-test-off', '1');
+              location.reload();
+            };
+            bar.appendChild(btn);
+            document.body.appendChild(bar);
+          }
           document.documentElement.classList.toggle('mourning', mourning);
           document.querySelectorAll('.mourning-disable').forEach(function (a) {
             a.classList.toggle('mourning-disabled', mourning);
