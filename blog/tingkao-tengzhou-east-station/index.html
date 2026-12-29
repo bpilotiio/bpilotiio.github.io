@@ -7,7 +7,7 @@
           document.documentElement.dataset.theme = saved;
         }
       } catch (e) {}
-    </script><link rel="stylesheet" href="/_astro/BaseLayout.CRSidsig.css"></head><body><script>
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.ZqUITL-w.css"></head><body><script>
       // 单击进入新页（非后退/刷新、无锚点）强制瞬时回顶，
       // 防止短页面继承上一页滚动位置后停在上移一截处
       try {
@@ -103,7 +103,7 @@ const cover = "/images/cover-tingkao-video.webp";
       a.parentElement.classList.toggle('tip-open');
     });
   });
-</script></div><nav class="footer-links" aria-label="页脚导航"><a href="/blog/">文章</a><a href="/tags/">主题</a><a href="/about/">关于</a><a href="/rss.xml" target="_blank" rel="noopener noreferrer">RSS</a></nav></div></footer><button class="back-top" id="back-top" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 7-7 7 7"></path></svg></button><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.BuUEwY_A.js"></script><script>
+</script></div><nav class="footer-links" aria-label="页脚导航"><a href="/blog/">文章</a><a href="/tags/">主题</a><a href="/about/">关于</a><a href="/rss.xml" target="_blank" rel="noopener noreferrer">RSS</a><a href="/visitors/">访客记录</a><a href="#" onclick="window.__visitorWithdraw();return false;">撤回访客记录同意</a></nav></div></footer><button class="back-top" id="back-top" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 7-7 7 7"></path></svg></button><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.BuUEwY_A.js"></script><script>
       // 全站跳转过渡 + 外链验证中间页
       // 白名单（直达）：Astro、GitHub、本人社媒、邮箱；其余站外链接先去 /go/ 扫描告知，用户自选。
       (function () {
@@ -236,5 +236,41 @@ const cover = "/images/cover-tingkao-video.webp";
           setTimeout(function () { box.classList.remove('show'); }, 3000);
           setTimeout(function () { box.remove(); }, 3800);
         });
+      })();
+    </script><script>
+      // 访客记录：明确同意后才记录（跨境传输单独同意），可撤回
+      (function () {
+        var KEY = 'visitor-consent', IDKEY = 'visitor-id';
+        var API = 'https://visitor-log.bpilotiio.workers.dev';
+        function getId() {
+          var id = localStorage.getItem(IDKEY);
+          if (!id) { id = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(IDKEY, id); }
+          return id;
+        }
+        function record() {
+          fetch(API + '/record', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: getId() }) }).catch(function () {});
+        }
+        window.__visitorWithdraw = function () {
+          var id = localStorage.getItem(IDKEY);
+          localStorage.setItem(KEY, 'no');
+          if (id) fetch(API + '/withdraw', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: id }) }).catch(function () {});
+          alert('已撤回同意，你的访客记录已删除，之后不再记录。');
+        };
+        var consent = localStorage.getItem(KEY);
+        if (consent === 'yes') { record(); return; }
+        if (consent === 'no') return;
+        var bar = document.createElement('div');
+        bar.id = 'consent-bar';
+        bar.innerHTML = '<span>本站想记录你的进入时间、打码IP和设备类型用于访客统计，存180天，服务器在海外（Cloudflare）。同意吗？<a href="/visitors/">详情</a></span>' +
+          '<button id="consent-yes">同意并记录</button><button id="consent-no">不同意</button>';
+        document.body.appendChild(bar);
+        document.getElementById('consent-yes').onclick = function () {
+          localStorage.setItem(KEY, 'yes'); bar.remove(); record();
+        };
+        document.getElementById('consent-no').onclick = function () {
+          localStorage.setItem(KEY, 'no'); bar.remove();
+        };
       })();
     </script></body></html>
