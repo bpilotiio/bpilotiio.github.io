@@ -301,7 +301,7 @@ const cover = "/images/cover-tingkao-video.webp";
           if (!active) { var b = document.getElementById('ny-confetti-box'); if (b) b.remove(); }
           // 元旦祝福弹窗：1月1日全天进站强制弹，可关，可选今天不再弹
           var preview = location.search.indexOf('ny=2027') >= 0;
-          if (active && !document.getElementById('ny-popup') &&
+          if (active && !window.__nyClosed && !document.getElementById('ny-popup') &&
               (preview || localStorage.getItem('ny-popup-off') !== key)) {
             var pop = document.createElement('div');
             pop.id = 'ny-popup';
@@ -317,7 +317,7 @@ const cover = "/images/cover-tingkao-video.webp";
               '</div></div>';
             document.body.appendChild(pop);
             requestAnimationFrame(function(){ pop.classList.add('ny-popup-show'); });
-            function closePop(off) {
+            function closePop(off) { window.__nyClosed = true;
               if (off) localStorage.setItem('ny-popup-off', key);
               pop.classList.remove('ny-popup-show');
               setTimeout(function(){ pop.remove(); }, 350);
