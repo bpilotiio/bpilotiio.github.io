@@ -7,7 +7,7 @@
           document.documentElement.dataset.theme = saved;
         }
       } catch (e) {}
-    </script><link rel="stylesheet" href="/_astro/BaseLayout.ZqUITL-w.css"></head><body><script>
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.DeDVkkH4.css"></head><body><script>
       // 单击进入新页（非后退/刷新、无锚点）强制瞬时回顶，
       // 防止短页面继承上一页滚动位置后停在上移一截处
       try {
@@ -203,5 +203,46 @@
         document.getElementById('consent-no').onclick = function () {
           localStorage.setItem(KEY, 'no'); bar.remove();
         };
+      })();
+    </script><script>
+      // 元旦限定皮肤：2027-01-01 全天强制，23:59:59过渡动画，01-02 00:00下线
+      (function () {
+        function pad(n){return String(n).padStart(2,'0');}
+        function check() {
+          var now = new Date();
+          var key = now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate());
+          var active = key === '2027-01-01';
+          document.documentElement.classList.toggle('newyear', active);
+          // 过渡：2026-12-31 23:59:50 起倒计时，0点烟花
+          var t = now.getTime();
+          var mid = new Date(2027, 0, 1, 0, 0, 0).getTime();
+          if (t >= mid - 10000 && t < mid + 6000 && !document.getElementById('ny-overlay')) {
+            var ov = document.createElement('div');
+            ov.id = 'ny-overlay';
+            ov.innerHTML = '<div class="ny-count"></div><div class="ny-text">2027 新年快乐</div>';
+            document.body.appendChild(ov);
+            var count = ov.querySelector('.ny-count');
+            var iv = setInterval(function () {
+              var left = Math.ceil((mid - Date.now()) / 1000);
+              if (left > 0) { count.textContent = left; }
+              else {
+                count.textContent = '🎆';
+                ov.classList.add('ny-boom');
+                clearInterval(iv);
+                setTimeout(function(){ ov.classList.add('ny-fade'); }, 3500);
+                setTimeout(function(){ ov.remove(); }, 5200);
+              }
+            }, 200);
+          }
+        }
+        check();
+        setInterval(check, 1000);
+        // 限定日禁用明暗切换（强制皮肤）
+        document.addEventListener('click', function (e) {
+          if (document.documentElement.classList.contains('newyear') &&
+              e.target.closest('[data-theme-toggle], .theme-toggle')) {
+            e.preventDefault(); e.stopPropagation();
+          }
+        }, true);
       })();
     </script></body></html>
