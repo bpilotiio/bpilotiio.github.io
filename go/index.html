@@ -245,7 +245,7 @@
         function check() {
           var now = new Date();
           var key = now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate());
-          var active = key === '2027-01-01';
+          var active = key === '2027-01-01' || location.search.indexOf('ny=2027') >= 0;
           document.documentElement.classList.toggle('newyear', active);
           // 过渡：2026-12-31 23:59:50 起倒计时，0点烟花
           var t = now.getTime();
